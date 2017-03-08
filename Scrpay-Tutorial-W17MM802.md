@@ -7,9 +7,18 @@
 
 ![alt text](https://github.com/Lucklyric/W17MM802-Scrapy-Tutorial/blob/master/Notes/images/scrapy.png)
 ## Objective
- The World Wide Web is a vast resources of Multimedia contents in varied formats. Crawling useful web pages and scraping the pages to trasform unstructured data to structured data (especially for multimeda content) into database become important and usefull. The extracted multimedia data could be used for further post processing and analysis. The project can be treated as an early stage work to accelerate and benefits the Multimedia Data Mining Research, its outcome could be used for most of Multimedia Data Mining Project.
+ The World Wide Web is a vast resources of Multimedia contents in varied formats. Crawling useful web pages and scraping the pages to trasform unstructured data to structured data (especially for multimeda content) into database become important and usefull. The extracted multimedia data could be used for further post processing and analysis. It can be treated as an early stage work to accelerate and benefits the Multimedia Data Mining Research, its outcome could be used for most of Multimedia Data Mining Project.
 
+ **Web Crawling**: Crawl to the deepest and widest of the webpages.
+
+ **Web Scraper**: Involves extrating and retrieving information from web.
+ 
 ## Introduction of Scrapy 
+[Scrapy:](https://scrapy.org/)
+ * An open source framework for extracting the data you need from websites. 
+ * [Twisted:](http://twistedmatrix.com/trac/) Python networking engine
+ * [lxml:](http://lxml.de/) Python XML + HTML parser
+
 ## Computing Science Faculty Example
 ## Introduction of MongDB
 ## Kijiji Example
