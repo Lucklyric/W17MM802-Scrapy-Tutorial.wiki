@@ -67,8 +67,8 @@ tutorial/
             __init__.py
 ```
 
-First Spider for downloading a html page
-```
+###First Spider for downloading a html page
+```python
 import scrapy
 
 class CsSpider_ex1(scrapy.Spider):
@@ -86,8 +86,20 @@ class CsSpider_ex1(scrapy.Spider):
         with open(filename,'wb') as f:
             f.write(response.body)
         self.log('Saved file %s' % filename)
-
 ```
+
+###Run Spider
+Go to the project's top level directory and run:
+```
+$ scrapy crawl [spider_name e.g. cs_ex1] 
+```
+
+###Extract Data
+Using Scrapy shell for testing
+```
+$ scrapy shell [localfile or remote website e.g. ./cs_faculty_Members_ex1.html or https://www.ualberta.ca/computing-science/faculty-and-staff/faculty] 
+```
+
 ## Introduction of MongDB
 
 ## Kijiji Example
