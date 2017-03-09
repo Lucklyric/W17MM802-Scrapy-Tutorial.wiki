@@ -99,7 +99,11 @@ Using Scrapy shell for testing
 ```
 $ scrapy shell [localfile or remote website e.g. ./cs_faculty_Members_ex1.html or https://www.ualberta.ca/computing-science/faculty-and-staff/faculty] 
 ```
-
+Xpath: Scrapy selector [cheatsheet](http://ricostacruz.com/cheatsheets/xpath.html)
+e.g
+```
+response.xpath(‘//tbody/tr’)[0].xpath(‘./td’)[0].xpath(‘./a/text()’)[0]
+```
 ## Introduction of MongDB
 
 ## Kijiji Example
