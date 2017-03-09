@@ -143,7 +143,7 @@ $ scrapy crawl cs_ex2 -o cs_staff.json # output to json file
 ```
 
 ###Spider-Item-Pipeline structure
-Define the item for cs_staff
+Define the item for cs_staff in items.py
 ```python
 import scrapy
 
@@ -156,7 +156,7 @@ class CSStaff(scrapy.Item):
     email= scrapy.Field()
 ```
 
-Define the pipeline
+Define the pipeline in pipelines.py
 ```python
 from scrapy import log
 import json
@@ -186,6 +186,29 @@ ITEM_PIPELINES = {
 
 ```
 ## Introduction of MongDB
-Install MongoDB
+Install MongoDB: [Link](https://docs.mongodb.com/master/tutorial/install-mongodb-on-ubuntu/?_ga=1.122977166.423304127.1488867109)
+
+create a default db directory 
+```
+$ sudo mkdir /data/db
+```
+
+Start the MongoDB
+```
+sudo mongod --rest # --rest with html interface
+```
+
+CLI mongo Client
+```
+$ mongo
+```
+
+GUI mongoDB client:[robomongo](https://robomongo.org/)
+
+Install pymongo
+```
+$ pip install pymongo
+```
+
 
 ## Kijiji Example
