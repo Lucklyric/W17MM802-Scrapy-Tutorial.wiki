@@ -210,5 +210,136 @@ Install pymongo
 $ pip install pymongo
 ```
 
+Add mongoDB configuration in settings.py
+```python
+MONGODB_SERVER = "localhost"
+MONGODB_PORT = 27017
+MONGODB_DB = "w17mm802"
+```
+
+Add pipeplie for saving item to mongoDB
+```python
+class CSStaffPipelineEx3Mongo(object):
+    mongo_collection_name = "cs_staff"
+    def __init__(self,mongo_server,mongo_port,mongo_db):
+        self.mongo_server = mongo_server
+        self.mongo_port = mongo_port
+        self.mongo_db = mongo_db
+
+        log.msg('CSStaffPipelineEx3Mongo Init')
+
+    @classmethod
+    def from_crawler(cls,crawler):
+        return cls(
+            mongo_server= crawler.settings.get('MONGODB_SERVER'),
+            mongo_port= crawler.settings.get('MONGODB_PORT'),
+            mongo_db = crawler.settings.get("MONGODB_DB")
+        )
+
+
+    def open_spider(self, spider):
+        self.client = pymongo.MongoClient(self.mongo_server,
+                                          self.mongo_port)
+        self.db = self.client[self.mongo_db]
+
+    def close_spider(self,spider):
+        log.msg('close spider')
+        self.client.close()
+
+    def process_item(self,item,spider):
+        self.db[self.mongo_collection_name].insert(dict(item))
+        log.msg("add"+item,level=log.DEBUG,spider=spider)
+        return item
+```
 
 ## Kijiji Example
+Get all laptop posts inforamtion from kijiji website:[link](http://www.kijiji.ca/b-laptops/edmonton/c773l1700203)
+
+Define kijiji item in items.py
+```python
+class KijijiItem(scrapy.Item):
+    title = scrapy.Field()
+    price = scrapy.Field()
+    date = scrapy.Field()
+    brand = scrapy.Field()
+```
+
+Define spider with CrawlSpider
+```python
+from scrapy.spider import CrawlSpider, Rule
+from scrapy.linkextractors import LinkExtractor
+from scrapy.exceptions import CloseSpider
+from tutorial.items import KijijiItem
+
+
+class KijijiSpider_ex(CrawlSpider):
+    name = "kijiji_ex"
+    item_count = 0
+    allowed_domain = ["www.kijiji.ca"]
+    start_urls = ["http://www.kijiji.ca/b-laptops/edmonton/c773l1700203"]
+
+    rules = {
+        # For each item
+        Rule(LinkExtractor(allow=(), restrict_xpaths=('//a[@title="Next"]'))),
+        # For nect page
+        Rule(
+            LinkExtractor(allow=(),
+                          restrict_xpaths=(
+                              '//div[@data-ad-id]//div[@class="title"]/a')
+                          ),
+            callback="parse_item",
+            follow=False)
+    }
+
+    def parse_item(self, response):
+        kijiji_item = KijijiItem()
+        ad_info = response.xpath('//table[@class="ad-attributes"]//tr')
+        kijiji_item["date"] = ad_info[0].xpath("./td/text()").extract_first()
+        kijiji_item["price"] = ad_info[1].xpath(
+            './/span[@itemprop="price"]/strong/text()').extract_first()
+        kijiji_item["brand"] = ad_info.xpath(
+            '//span[@itemprop="brand"]/text()').extract_first()
+        kijiji_item["title"] = response.xpath(
+            '//span[@itemprop="name"]/h1/text()').extract_first()
+        self.item_count += 1
+        if self.item_count > 1000:
+                raise CloseSpider('item_exceeded')
+        yield kijiji_item
+```
+
+Define a pipeline in pipelines.py
+```python
+class CSStaffPipelineKijijiMongo(object):
+    mongo_collection_name = "kijiji_item"
+    def __init__(self,mongo_server,mongo_port,mongo_db):
+        self.mongo_server = mongo_server
+        self.mongo_port = mongo_port
+        self.mongo_db = mongo_db
+
+        log.msg('CSStaffPipelineEx3Mongo Init')
+
+    @classmethod
+    def from_crawler(cls,crawler):
+        return cls(
+            mongo_server= crawler.settings.get('MONGODB_SERVER'),
+            mongo_port= crawler.settings.get('MONGODB_PORT'),
+            mongo_db = crawler.settings.get("MONGODB_DB")
+        )
+
+
+    def open_spider(self, spider):
+        self.client = pymongo.MongoClient(self.mongo_server,
+                                          self.mongo_port)
+        self.db = self.client[self.mongo_db]
+
+    def close_spider(self,spider):
+        log.msg('close spider')
+        self.client.close()
+
+    def process_item(self,item,spider):
+        self.db[self.mongo_collection_name].insert(dict(item))
+        log.msg("add"+item,level=log.DEBUG,spider=spider)
+        return item
+
+```
+_Dont't forget enable you pipeline in setting.py_
