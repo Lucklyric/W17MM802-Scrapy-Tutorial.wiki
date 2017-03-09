@@ -16,7 +16,7 @@
  
 ## Introduction of Scrapy 
 [Scrapy:](https://scrapy.org/)
- * An open source framework for extracting the data you need from websites. 
+ * "Scrapy is an application framework for crawling web sites and extracting structured data which can be used for a wide range of useful applications, like data mining, information processing or historical archival" 
  * [Twisted:](http://twistedmatrix.com/trac/) Python networking engine
  * [lxml:](http://lxml.de/) Python XML + HTML parser
 
